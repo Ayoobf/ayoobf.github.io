@@ -13,14 +13,26 @@
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #ff5a1f;
-        --ink: #140a06;
+        --ember: #ff5a1f;
+        --molten: #ffb81c;
+        --blush: #ffb3c7;
+        --bone: #fff0dd;
+        --quench: #2438ff;
+        --oxblood: #6b0f1a;
+        --soot: #140a06;
+
+        --bg: var(--ember);
+        --ink: var(--soot);
+        --accent: var(--soot);
+        --text: var(--soot);
       }
 
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #140a06;
-          --ink: #ff5a1f;
+          --bg: var(--soot);
+          --ink: var(--ember);
+          --accent: var(--molten);
+          --text: var(--bone);
         }
       }
 
@@ -83,8 +95,13 @@
         text-wrap: balance;
       }
 
+      .statement em {
+        color: var(--accent);
+      }
+
       .note {
         width: 50%;
+        color: var(--text);
         margin-left: auto;
         font-size: clamp(1.125rem, 1.75vw, 1.5rem);
         line-height: 1.35;
@@ -92,6 +109,18 @@
 
       .note p {
         max-width: 26em;
+      }
+
+      footer {
+        height: clamp(1.25rem, 3vw, 2.5rem);
+        background: linear-gradient(
+          90deg,
+          var(--oxblood) 0 20%,
+          var(--quench) 0 40%,
+          var(--blush) 0 60%,
+          var(--molten) 0 80%,
+          var(--bone) 0
+        );
       }
 
       a {
@@ -131,5 +160,6 @@
         <p>Support Engineer somewhere in defense. Rutgers&nbsp;CS&nbsp;&rsquo;26.<br>Rebuilding my homelab entirely as code.</p>
       </div>
     </main>
+    <footer></footer>
   </body>
 </html>
