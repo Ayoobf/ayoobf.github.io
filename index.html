@@ -96,15 +96,12 @@
       }
 
       footer {
+        display: flex;
         height: clamp(1.25rem, 3vw, 2.5rem);
-        background: linear-gradient(
-          90deg,
-          var(--oxblood) 0 20%,
-          var(--ember) 0 40%,
-          var(--blush) 0 60%,
-          var(--molten) 0 80%,
-          var(--bone) 0
-        );
+      }
+
+      footer span {
+        flex: 1;
       }
 
       a {
@@ -128,6 +125,51 @@
           margin-left: 0;
         }
       }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .statement > * {
+          display: inline-block;
+          animation: rise 0.7s calc(var(--i) * 80ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+        }
+
+        .note {
+          animation: rise 0.7s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+        }
+
+        footer span {
+          transform-origin: bottom;
+          animation:
+            grow 0.5s calc(0.6s + var(--i) * 60ms) cubic-bezier(0.2, 0.7, 0.2, 1) backwards,
+            drift 12s calc(1.5s + var(--i) * 1.2s) ease-in-out infinite;
+        }
+
+        a {
+          transition: text-decoration-thickness 0.2s;
+        }
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(0.3em);
+        }
+      }
+
+      @keyframes grow {
+        from {
+          transform: scaleY(0);
+        }
+      }
+
+      @keyframes drift {
+        25% {
+          flex-grow: 2.2;
+        }
+
+        50% {
+          flex-grow: 1;
+        }
+      }
     </style>
   </head>
   <body>
@@ -139,11 +181,23 @@
       </nav>
     </header>
     <main>
-      <p class="statement">I build and automate <em>infrastructure.</em></p>
+      <p class="statement">
+        <span style="--i: 0">I</span>
+        <span style="--i: 1">build</span>
+        <span style="--i: 2">and</span>
+        <span style="--i: 3">automate</span>
+        <em style="--i: 4">infrastructure.</em>
+      </p>
       <div class="note">
         <p>Support Engineer somewhere in defense. Rutgers&nbsp;CS&nbsp;&rsquo;26.<br>Rebuilding my homelab entirely as code.</p>
       </div>
     </main>
-    <footer></footer>
+    <footer aria-hidden="true">
+      <span style="--i: 0; background: var(--oxblood)"></span>
+      <span style="--i: 1; background: var(--ember)"></span>
+      <span style="--i: 2; background: var(--blush)"></span>
+      <span style="--i: 3; background: var(--molten)"></span>
+      <span style="--i: 4; background: var(--bone)"></span>
+    </footer>
   </body>
 </html>
