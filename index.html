@@ -6,34 +6,19 @@
     <title>Ayoob Florival</title>
     <meta name="description" content="Ayoob Florival builds and automates infrastructure. Support Engineer somewhere in defense. Rutgers CS '26.">
     <meta name="author" content="Ayoob Florival">
+    <meta name="theme-color" content="#2438ff">
     <link rel="canonical" href="https://aflorival.com/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Newsreader:ital,opsz,wght@0,72,300;1,72,300&display=swap">
     <style>
       :root {
-        color-scheme: light dark;
-        --ember: #ff5a1f;
-        --molten: #ffb81c;
-        --blush: #ffb3c7;
-        --bone: #fff0dd;
         --quench: #2438ff;
+        --bone: #fff0dd;
+        --molten: #ffb81c;
+        --ember: #ff5a1f;
+        --blush: #ffb3c7;
         --oxblood: #6b0f1a;
-        --soot: #140a06;
-
-        --bg: var(--ember);
-        --ink: var(--soot);
-        --accent: var(--soot);
-        --text: var(--soot);
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: var(--soot);
-          --ink: var(--ember);
-          --accent: var(--molten);
-          --text: var(--bone);
-        }
       }
 
       * {
@@ -46,8 +31,8 @@
         flex-direction: column;
         min-height: 100vh;
         min-height: 100svh;
-        background: var(--bg);
-        color: var(--ink);
+        background: var(--quench);
+        color: var(--bone);
         font: 1.0625rem/1.45 Archivo, "Helvetica Neue", Arial, sans-serif;
       }
 
@@ -96,12 +81,11 @@
       }
 
       .statement em {
-        color: var(--accent);
+        color: var(--molten);
       }
 
       .note {
         width: 50%;
-        color: var(--text);
         margin-left: auto;
         font-size: clamp(1.125rem, 1.75vw, 1.5rem);
         line-height: 1.35;
@@ -116,7 +100,7 @@
         background: linear-gradient(
           90deg,
           var(--oxblood) 0 20%,
-          var(--quench) 0 40%,
+          var(--ember) 0 40%,
           var(--blush) 0 60%,
           var(--molten) 0 80%,
           var(--bone) 0
